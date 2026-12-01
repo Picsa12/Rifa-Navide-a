@@ -475,3 +475,40 @@ footer{display:block;text-align:center;margin-top:12px;padding:24px 16px;backgro
  .legend span{font-size:.62rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Ajustes finales: continuidad, centrado y rendimiento */
+html{scroll-behavior:auto}
+body{background:linear-gradient(rgba(255,250,241,.9),rgba(255,250,241,.93)),url("assets/fotos-navidenas/arbol-1.jpg") center/cover no-repeat fixed,var(--paper)}
+.sec:first-child{padding-bottom:0}
+.sec.pick{padding-top:8px;margin-top:0}
+.stats{margin-bottom:0}
+.pick .head{margin-bottom:14px}
+.pick .head p{max-width:600px}
+.board-frame{position:relative;display:flex;justify-content:center;align-items:center;width:100%;max-width:1060px;margin:0 auto;padding:8px 54px 12px}
+.number-grid{width:100%;max-width:900px;margin:0 auto;justify-self:center;grid-template-columns:repeat(10,minmax(0,1fr));justify-content:center;align-content:center}
+.board-sprig{position:absolute;width:54px;height:82px;top:50%;transform:translateY(-50%);opacity:.85;pointer-events:none}
+.board-sprig-left{left:0}
+.board-sprig-right{right:0;transform:translateY(-50%) scaleX(-1)}
+.number{transition:background-color .12s,border-color .12s,box-shadow .12s}
+.number:hover:not(:disabled){transform:none;box-shadow:0 5px 12px rgba(20,48,37,.12)}
+.stat,.steps article{transition:none}
+.hero-photo,.proposal-photo{box-shadow:0 7px 18px rgba(20,48,37,.12)}
+.cell{backdrop-filter:none}
+.hero .btn{box-shadow:none}
+.selection-bar{box-shadow:0 7px 18px rgba(12,44,30,.18)}
+body::before,body::after{position:absolute;opacity:.11}
+#fx{display:none!important}
+.blob{display:none!important}
+@media(max-width:760px){
+ .sec:first-child{padding-bottom:0}
+ .sec.pick{padding-top:4px}
+ .board-frame{padding:8px 0 10px}
+ .board-sprig{width:26px;height:42px;opacity:.58}
+ .board-sprig-left{left:-4px}
+ .board-sprig-right{right:-4px}
+ .number-grid{width:100%;max-width:560px;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
