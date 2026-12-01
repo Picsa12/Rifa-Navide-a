@@ -12,10 +12,10 @@ const supabaseClient = hasConfig
 const $ = (id) => document.getElementById(id);
 const money = (value) => new Intl.NumberFormat("es-CO", {style:"currency",currency:"COP",maximumFractionDigits:0}).format(Number(value || 0));
 // Precios del combo: 1 puesto = $10.000; cada pareja de puestos = $16.000.
-const PRICE_ONE=10000,PRICE_TWO=16000,RAFFLE_NAME="Rifa de combo navideño";
+const PRICE_ONE=20000,PRICE_TWO=40000,RAFFLE_NAME="Rifa de combo navideño";
 const ticketsTotal=(n)=>Math.floor(n/2)*PRICE_TWO+(n%2)*PRICE_ONE;
 const dateLabel = (value) => value ? new Date(`${value}T12:00:00`).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"}) : "Por definir";
-let settings = {title:"Rifa de combo navideño",prize:"Combo Crispetera + Waflera",draw_date:"2026-12-15",price:10000};
+let settings = {title:"Rifa de combo navideño",prize:"Combo Crispetera + Waflera",draw_date:"2026-12-15",price:20000};
 let numberRows = Array.from({length:100},(_,n)=>({number:n,status:"available"}));
 let selected = new Set();
 let publicPeople = [];
@@ -35,8 +35,8 @@ $("admin-open").addEventListener("click",()=>showDialog("admin-modal"));
 function updateHeader(){
   $("hero-price").textContent=money(PRICE_ONE)+" COP";
   $("hero-price-2").textContent=money(PRICE_TWO)+" COP";
-  $("stat-price").textContent=money(PRICE_TWO);
-  $("pricing-note").textContent=`1 puesto: ${money(PRICE_ONE)} · 2 puestos: ${money(PRICE_TWO)}. Si eliges más, cada pareja cuesta ${money(PRICE_TWO)}.`;
+  $("stat-price").textContent=money(PRICE_ONE);
+  $("pricing-note").textContent=`Cada puesto cuesta ${money(PRICE_ONE)}. El total se calcula multiplicando el valor por la cantidad de números seleccionados.`;
   $("hero-date").textContent=dateLabel(settings.draw_date);
   document.title=`${RAFFLE_NAME} | 00–99`;
 }
