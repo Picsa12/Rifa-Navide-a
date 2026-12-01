@@ -11,9 +11,9 @@ const supabaseClient = hasConfig
 
 const $ = (id) => document.getElementById(id);
 const money = (value) => new Intl.NumberFormat("es-CO", {style:"currency",currency:"COP",maximumFractionDigits:0}).format(Number(value || 0));
-// Precios del combo: 1 puesto = $10.000; cada pareja de puestos = $16.000.
+// Precio fijo por número: $20.000 COP.
 const PRICE_ONE=20000,PRICE_TWO=40000,RAFFLE_NAME="Rifa de combo navideño";
-const ticketsTotal=(n)=>Math.floor(n/2)*PRICE_TWO+(n%2)*PRICE_ONE;
+const ticketsTotal=(n)=>n*PRICE_ONE;
 const dateLabel = (value) => value ? new Date(`${value}T12:00:00`).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"}) : "Por definir";
 let settings = {title:"Rifa de combo navideño",prize:"Combo Crispetera + Waflera",draw_date:"2026-12-15",price:20000};
 let numberRows = Array.from({length:100},(_,n)=>({number:n,status:"available"}));
