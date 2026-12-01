@@ -2,80 +2,58 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123c2b">
-  <title>Gran Rifa Navideña · Combo Crispetera + Waflera</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍿%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff1f3">
+  <title>Rifa de combo navideño</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Fraunces:ital,wght@1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div><div class="holiday-decor holiday-top" aria-hidden="true"><img src="assets/navidad-decoraciones.svg" alt=""></div><div class="holiday-decor holiday-bottom" aria-hidden="true"><img src="assets/navidad-decoraciones.svg" alt=""></div>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">RC</span><span>Rifa Combo</span></a>
-    <button id="admin-open" class="button button-ghost" type="button">Administración</button>
-  </header>
-
-  <main>
-    <section class="hero">
-      <i class="kernel k1"></i><i class="kernel k2"></i><i class="kernel k3"></i><i class="kernel k4"></i>
-      <div class="hero-copy">
-        <p class="eyebrow">✦ TEMPORADA DE NAVIDAD 2026 · 00 AL 99 ✦</p>
-        <h1>Gran Rifa<br><em>Navideña</em><br><span class="hero-prize-name">Combo Crispetera + Waflera</span></h1>
-        <p class="hero-text">Esta Navidad, participa por un combo para compartir momentos especiales. Elige tus números y espera la confirmación de tu pago.</p>
-        <div class="hero-meta">
-          <div><span>1 puesto</span><strong id="hero-price">$10.000 COP</strong></div>
-          <div><span>2 puestos</span><strong id="hero-price-2">$16.000 COP</strong></div>
-          <div><span>Fecha del sorteo</span><strong id="hero-date">15 de diciembre de 2026 · Lotería de Boyacá</strong></div>
-        </div>
-      </div>
-      <div class="prize-image-wrap">
-        <img id="prize-image" src="assets/crispetera.png" alt="Combo de crispetera y waflera de la rifa">
-        <div class="image-note">PREMIO: COMBO CRISPETERA + WAFLERA</div>
-      </div>
-    </section>
-
-    <section class="stats" aria-label="Resumen de la rifa">
-      <div class="stat"><span>Disponibles</span><strong id="available-count">100</strong></div>
-      <div class="stat"><span>Pendientes</span><strong id="pending-count">0</strong></div>
-      <div class="stat"><span>Confirmados</span><strong id="confirmed-count">0</strong></div>
-      <div class="stat"><span>Combo 2 puestos</span><strong id="stat-price">$16.000</strong></div>
-    </section>
-
-    <section class="board-section">
-      <div class="section-heading">
-        <div><p class="eyebrow">PARTICIPA</p><h2>Escoge tu número</h2></div>
-        <p class="section-hint">Selecciona uno o varios números disponibles.</p>
-      </div>
-      <div class="legend">
-        <span><i class="dot available"></i>Disponible</span>
-        <span><i class="dot pending"></i>Pendiente de pago</span>
-        <span><i class="dot confirmed"></i>Confirmado</span>
-        <span><i class="dot selected"></i>Tu selección</span>
-      </div>
-      <div id="number-grid" class="number-grid" aria-label="Números del 00 al 99"></div>
-      <div class="selection-bar">
-        <div><span>Tu selección</span><strong id="selection-summary">Ningún número seleccionado</strong></div>
-        <button id="register-open" class="button button-primary" type="button" disabled>Continuar registro</button>
-      </div>
-    </section>
-
-    <section class="how-it-works">
-      <h2>¿Cómo participas?</h2>
-      <div class="steps">
-        <article><b>01</b><h3>Elige</h3><p>Selecciona los números disponibles que quieras.</p></article>
-        <article><b>02</b><h3>Regístrate</h3><p>Ingresa tu nombre, apellido y celular.</p></article>
-        <article><b>03</b><h3>Realiza el pago</h3><p>Tu solicitud quedará pendiente mientras verificamos el pago.</p></article>
-        <article><b>04</b><h3>Confirma</h3><p>Cuando el administrador apruebe el pago, tus números quedarán confirmados.</p></article>
-      </div>
-    </section>
-  </main>
-
-  <footer><span>Rifa combo de Crispetera + Waflera</span><span>Consulta el estado de los números antes de registrarte.</span></footer>
-
+<header class="hero" id="inicio">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="hero-top"><a class="brand" href="#inicio"><span class="brand-mark">RN</span><span>Rifa navideña</span></a><button id="admin-open" class="button button-ghost" type="button">Administración</button></div>
+  <div class="wrap hero-content">
+    <span class="tag"><i></i>Navidad 2026 · Edición especial</span>
+    <h1>Rifa de<br><em class="grad">combo navideño</em></h1>
+    <p class="lead">Platos especiales para tu celebración navideña. Comparte la magia de esta temporada y participa por un premio pensado para disfrutar en familia.</p>
+    <div class="count">
+      <div class="cell"><b id="d">00</b><span>Días</span></div><div class="cell"><b id="h">00</b><span>Horas</span></div><div class="cell"><b id="m">00</b><span>Min</span></div><div class="cell"><b id="s">00</b><span>Seg</span></div>
+    </div>
+    <a class="btn" href="#numeros">Explorar los números</a>
+    <div class="hero-prices"><div><span>1 puesto</span><strong id="hero-price">$10.000 COP</strong></div><div><span>2 puestos</span><strong id="hero-price-2">$16.000 COP</strong></div><div><span>Fecha del sorteo</span><strong id="hero-date">15 de diciembre de 2026</strong></div></div>
+  </div>
+</header>
+<div class="mq"><div id="mq"></div></div>
+<main>
+  <section class="sec">
+    <div class="head rv"><small>La propuesta</small><h2>Una celebración para <span class="grad">compartir</span>.</h2><p>Elige tus números, registra tus datos y espera la confirmación de tu pago. Tu participación quedará reservada cuando envíes la solicitud.</p></div>
+    <div class="stats">
+      <div class="stat rv"><b class="grad" id="available-count">100</b><p>Números disponibles del 00 al 99.</p></div>
+      <div class="stat rv"><b class="grad" id="pending-count">0</b><p>Números pendientes de pago.</p></div>
+      <div class="stat rv"><b class="grad" id="confirmed-count">0</b><p>Números confirmados.</p></div>
+      <div class="stat rv"><b class="grad" id="stat-price">$16.000</b><p>Valor por dos puestos.</p></div>
+    </div>
+  </section>
+  <section class="sec pick" id="numeros">
+    <div class="head rv"><small>Tablero de participación</small><h2>Escoge tu <span class="grad">número</span>.</h2><p>Selecciona uno o varios números disponibles. Los colores indican el estado de cada número.</p></div>
+    <div class="legend"><span><i class="dot available"></i>Disponible</span><span><i class="dot pending"></i>Pendiente de pago</span><span><i class="dot confirmed"></i>Confirmado</span><span><i class="dot selected"></i>Tu selección</span></div>
+    <div id="number-grid" class="number-grid grid" aria-label="Números del 00 al 99"></div>
+    <div class="selection-bar"><div><span>Tu selección</span><strong id="selection-summary">Ningún número seleccionado</strong></div><button id="register-open" class="button button-primary" type="button" disabled>Continuar registro</button></div>
+  </section>
+  <section class="sec">
+    <div class="head rv"><small>Cómo participar</small><h2>Tres pasos, <span class="grad">cero complicaciones</span>.</h2></div>
+    <div class="steps">
+      <article class="step rv"><b>01</b><h3>Elige</h3><p>Selecciona uno o varios números disponibles.</p></article>
+      <article class="step rv"><b>02</b><h3>Regístrate</h3><p>Ingresa tu nombre, apellido y celular.</p></article>
+      <article class="step rv"><b>03</b><h3>Confirma</h3><p>Realiza el pago y espera la aprobación del administrador.</p></article>
+    </div>
+  </section>
+</main>
+<footer>Rifa de combo navideño · Sorteo 15 de diciembre de 2026 · ¡Celebra y comparte!</footer>
   <!-- Modal de registro -->
   <dialog id="registration-modal" class="modal">
     <form id="registration-form" class="modal-card">
@@ -157,5 +135,23 @@
 </button>
 
 <script src="music.js"></script>
+
+<script>
+(function(){
+ const end=new Date("2026-12-15T20:00:00-05:00").getTime(),$=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
+ function tick(){let t=Math.max(0,end-Date.now());$("d").textContent=pad(Math.floor(t/864e5));$("h").textContent=pad(Math.floor(t%864e5/36e5));$("m").textContent=pad(Math.floor(t%36e5/6e4));$("s").textContent=pad(Math.floor(t%6e4/1e3))}
+ tick();setInterval(tick,1000);
+ const line='Rifa de combo navideño <span>✦</span> Platos especiales para tu celebración navideña <span>✦</span> Navidad 2026 <span>✦</span>';
+ $("mq").innerHTML=line.repeat(5);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*.1+"s";io.observe(el)});
+ const cv=$("fx"),cx=cv.getContext("2d");let W,H,ps=[],colors=["209,38,74","240,178,75","15,143,102"];
+ function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}resize();addEventListener("resize",resize);
+ for(let i=0;i<48;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+1,v:Math.random()*.45+.2,a:Math.random()*6.28,c:colors[i%3]});
+ (function animate(){cx.clearRect(0,0,W,H);ps.forEach(p=>{p.y+=p.v;p.a+=.01;p.x+=Math.sin(p.a)*.35;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fillStyle="rgba("+p.c+",.42)";cx.fill()});requestAnimationFrame(animate)})();
+})();
+</script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
