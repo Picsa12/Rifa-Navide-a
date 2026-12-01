@@ -32,12 +32,39 @@ function closeDialog(id){if(id==="registration-modal"&&isSubmitting)return;$(id)
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeDialog(b.dataset.close)));
 $("admin-open").addEventListener("click",()=>showDialog("admin-modal"));
 
+// El contador se activa mañana a las 00:00 (hora local de Colombia)
+ // y cuenta hasta el cierre del día del sorteo configurado en settings.draw_date.
+const countdownStartsAt = new Date(2026, 11, 2, 0, 0, 0);
+let countdownTimer = null;
+function updateCountdown(){
+  const ids=["d","h","m","s"];
+  const nodes=ids.map(id=>$(id));
+  if(nodes.some(node=>!node))return;
+  const now=new Date();
+  const drawDate=settings.draw_date||"2026-12-15";
+  const [year,month,day]=drawDate.split("-").map(Number);
+  const target=new Date(year,month-1,day+1,0,0,0);
+  let diff=target-now;
+  if(now<countdownStartsAt||diff<=0){
+    nodes.forEach(node=>node.textContent="00");
+    return;
+  }
+  const total=Math.floor(diff/1000);
+  const values=[Math.floor(total/86400),Math.floor(total%86400/3600),Math.floor(total%3600/60),total%60];
+  nodes.forEach((node,index)=>node.textContent=String(values[index]).padStart(2,"0"));
+}
+function startCountdown(){
+  if(countdownTimer)clearInterval(countdownTimer);
+  updateCountdown();
+  countdownTimer=setInterval(updateCountdown,1000);
+}
 function updateHeader(){
   $("hero-price").textContent=money(PRICE_ONE)+" COP";
   $("hero-price-2").textContent=money(PRICE_TWO)+" COP";
   $("stat-price").textContent=money(PRICE_ONE);
   $("pricing-note").textContent=`Cada puesto cuesta ${money(PRICE_ONE)}. El total se calcula multiplicando el valor por la cantidad de números seleccionados.`;
   $("hero-date").textContent=dateLabel(settings.draw_date);
+  startCountdown();
   document.title=`${RAFFLE_NAME} | 00–99`;
 }
 function renderGrid(){
