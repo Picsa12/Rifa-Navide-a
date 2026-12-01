@@ -124,33 +124,6 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
-  <audio id="musicaRifa" preload="auto">
-    <source src="assets/merengue-rifa.mp3" type="audio/mpeg">
-</audio>
-
-<button id="activarMusica" class="boton-musica" hidden>
-    ▶ Reproducir música
-</button>
-
-<script src="music.js"></script>
-
-<script>
-(function(){
- const end=new Date("2026-12-15T20:00:00-05:00").getTime(),$=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
- function tick(){let t=Math.max(0,end-Date.now());$("d").textContent=pad(Math.floor(t/864e5));$("h").textContent=pad(Math.floor(t%864e5/36e5));$("m").textContent=pad(Math.floor(t%36e5/6e4));$("s").textContent=pad(Math.floor(t%6e4/1e3))}
- tick();setInterval(tick,1000);
- const line='Rifa de combo navideño <span>✦</span> Platos especiales para tu celebración navideña <span>✦</span> Navidad 2026 <span>✦</span>';
- $("mq").innerHTML=line.repeat(5);
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
- document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*.1+"s";io.observe(el)});
- const cv=$("fx"),cx=cv.getContext("2d");let W,H,ps=[],colors=["209,38,74","240,178,75","15,143,102"];
- function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}resize();addEventListener("resize",resize);
- for(let i=0;i<48;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+1,v:Math.random()*.45+.2,a:Math.random()*6.28,c:colors[i%3]});
- (function animate(){cx.clearRect(0,0,W,H);ps.forEach(p=>{p.y+=p.v;p.a+=.01;p.x+=Math.sin(p.a)*.35;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fillStyle="rgba("+p.c+",.42)";cx.fill()});requestAnimationFrame(animate)})();
-})();
-</script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
