@@ -47,7 +47,19 @@
   <section class="sec pick" id="numeros">
     <div class="head rv"><small>Tablero de participación</small><h2>Escoge tu <span class="grad">número</span>.</h2><p>Selecciona uno o varios números disponibles. Los colores indican el estado de cada número.</p></div>
     <div class="legend"><span><i class="dot available"></i>Disponible</span><span><i class="dot pending"></i>Pendiente de pago</span><span><i class="dot confirmed"></i>Confirmado</span><span><i class="dot selected"></i>Tu selección</span></div>
-    <div id="number-grid" class="number-grid grid" aria-label="Números del 00 al 99"></div>
+    <div class="board-frame">
+      <svg class="board-sprig board-sprig-left" viewBox="0 0 120 150" aria-hidden="true">
+        <path d="M18 132Q52 76 99 18" fill="none" stroke="#176447" stroke-width="5" stroke-linecap="round"/>
+        <path d="M38 105Q10 91 13 68Q38 69 45 91M58 77Q83 49 105 58Q91 81 64 87M77 51Q54 28 65 9Q88 22 85 47" fill="#2d8a5d"/>
+        <circle cx="39" cy="105" r="8" fill="#b8213a"/><circle cx="89" cy="61" r="8" fill="#b8213a"/><circle cx="73" cy="27" r="7" fill="#e6b957"/>
+      </svg>
+      <div id="number-grid" class="number-grid grid" aria-label="Números del 00 al 99"></div>
+      <svg class="board-sprig board-sprig-right" viewBox="0 0 120 150" aria-hidden="true">
+        <path d="M18 132Q52 76 99 18" fill="none" stroke="#176447" stroke-width="5" stroke-linecap="round"/>
+        <path d="M38 105Q10 91 13 68Q38 69 45 91M58 77Q83 49 105 58Q91 81 64 87M77 51Q54 28 65 9Q88 22 85 47" fill="#2d8a5d"/>
+        <circle cx="39" cy="105" r="8" fill="#b8213a"/><circle cx="89" cy="61" r="8" fill="#b8213a"/><circle cx="73" cy="27" r="7" fill="#e6b957"/>
+      </svg>
+    </div>
     <div class="selection-bar"><div><span>Tu selección</span><strong id="selection-summary">Ningún número seleccionado</strong></div><button id="register-open" class="button button-primary" type="button" disabled>Continuar registro</button></div>
   </section>
   <section class="sec">
